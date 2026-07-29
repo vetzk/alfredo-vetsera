@@ -32,21 +32,23 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="col-span-12 md:col-span-4 md:col-start-9 space-y-8">
-            <ContactRow k="Email" v="vetseraalfredo@gmail.com" />
-            <ContactRow k="Phone" v="+62 812-8080-1994" />
+          <div className="col-span-12 md:col-span-4 md:col-start-9 flex flex-col gap-8">
+            <ContactRow
+              k="Email"
+              v="vetseraalfredo@gmail.com"
+              href="mailto:vetseraalfredo@gmail.com"
+            />
+            <ContactRow
+              k="Phone"
+              v="+62 812-8080-1994"
+              href="https://wa.me/6281280801994"
+            />
             <ContactRow k="Address" v="Surabaya, Indonesia" />
-            <a
+            <ContactRow
+              k="LinkedIn"
+              v="alfredo-vetsera"
               href="https://www.linkedin.com/in/alfredo-vetsera"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {" "}
-              <ContactRow
-                k="LinkedIn"
-                v="https://www.linkedin.com/in/alfredo-vetsera"
-              />
-            </a>
+            />
           </div>
         </div>
       </div>
