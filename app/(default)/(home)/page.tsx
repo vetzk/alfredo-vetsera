@@ -188,7 +188,7 @@ export default function HomePage() {
         <div className="mt-16 grid grid-cols-12 gap-6 md:gap-10">
           <div className="col-span-12 md:col-span-6">
             <Image
-              src="/assets/about-wide.jpg"
+              src="/assets/about-wide.webp"
               alt="Studio workspace"
               width={1600}
               height={1000}
