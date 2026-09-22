@@ -13,6 +13,7 @@ const projects = [
     stack: "Flutter · MySQL · Firebase · Docker · Git · CI/CD",
     img: "/assets/baking-story.webp",
     kind: "phone" as const,
+    href: "https://play.google.com/store/apps/details?id=id.bakingstory.app",
   },
   {
     n: "02",
@@ -22,6 +23,7 @@ const projects = [
     stack: "React · PostgresSQL · Supabase · Git · CI/CD",
     img: "/assets/choice-crm.webp",
     kind: "web" as const,
+    href: undefined,
   },
   {
     n: "03",
@@ -31,6 +33,7 @@ const projects = [
     stack: "Next.js · Tailwind CSS · MySQL · Laravel · Docker · Git · CI/CD",
     img: "/assets/suika-web.webp",
     kind: "web" as const,
+    href: "https://suika.id",
   },
   {
     n: "04",
@@ -40,6 +43,17 @@ const projects = [
     stack: "Laravel · MySQL · Docker · Git · CI/CD · Next.js · Tailwind CSS",
     img: "/assets/nei-sales-cover.webp",
     kind: "web" as const,
+    href: undefined,
+  },
+  {
+    n: "05",
+    year: "2025",
+    title: "Nusacita Company Profile Website",
+    role: "Website · Company Profile",
+    stack: "Next.js · Tailwind CSS · MySQL · Laravel · Docker · Git · CI/CD",
+    img: "/assets/nusacita.webp",
+    kind: "web" as const,
+    href: "https://nusacita.co.id",
   },
 ];
 
@@ -236,12 +250,14 @@ export default function HomePage() {
         </div>
 
         <ul className="border-t border-foreground/20">
-          {projects.map((p) => (
-            <li key={p.n} className="group border-b border-foreground/20">
-              <a
-                href="#"
-                className="grid grid-cols-12 gap-4 px-6 md:px-10 py-8 md:py-10 items-center hover:bg-sand/60 transition-colors"
-              >
+          {projects.map((p) => {
+            const href = p.href;
+            const isExternal = Boolean(href?.startsWith("http"));
+            const rowClassName =
+              "grid grid-cols-12 gap-4 px-6 md:px-10 py-8 md:py-10 items-center hover:bg-sand/60 transition-colors";
+
+            const content = (
+              <>
                 <div className="col-span-2 md:col-span-1 font-mono text-xs text-muted-foreground">
                   {p.n}
                 </div>
@@ -257,7 +273,8 @@ export default function HomePage() {
                   {p.stack}
                 </div>
                 <div className="col-span-4 md:col-span-1 text-right font-mono text-xs text-muted-foreground">
-                  {p.year} ↗
+                  {p.year}
+                  {href ? " ↗" : ""}
                 </div>
                 <div className="col-span-12 mt-4 hidden md:block opacity-0 max-h-0 group-hover:opacity-100 group-hover:max-h-112 overflow-hidden transition-all duration-500">
                   {p.kind === "phone" ? (
@@ -288,9 +305,26 @@ export default function HomePage() {
                     </div>
                   )}
                 </div>
-              </a>
-            </li>
-          ))}
+              </>
+            );
+
+            return (
+              <li key={p.n} className="group border-b border-foreground/20">
+                {href ? (
+                  <a
+                    href={href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                    className={rowClassName}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={rowClassName}>{content}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </section>
       <section id="craft" className="px-6 md:px-10 py-24 md:py-40 bg-sand/60">
