@@ -28,12 +28,12 @@ const projects = [
   {
     n: "03",
     year: "2025",
-    title: "Suika E-commerce Website",
-    role: "E-commerce · Food & Beverage",
+    title: "Eclaire E-commerce Website",
+    role: "E-commerce · Fashion",
     stack: "Next.js · Tailwind CSS · MySQL · Laravel · Docker · Git · CI/CD",
-    img: "/assets/suika-web.webp",
+    img: "/assets/eclaire-web.webp",
     kind: "web" as const,
-    href: "https://suika.id",
+    href: "https://eclaire.id/",
   },
   {
     n: "04",
